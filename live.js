@@ -913,6 +913,7 @@ function hit(x, y) {
   if (sel.type === 'melodie' && d < R.r * 1.27) return d < R.r * .36 ? { k: 'wissel' } : { k: 'teken', s: sel };
   if (d < R.r * .48) return { k: 'speel' }; if (d < R.r * .84) return { k: 'toon', b: R }; if (d < R.r * 1.22) return { k: 'stap', i: Math.round(((Math.atan2(y - R.y, x - R.x) + Math.PI / 2) / TAU * 16 + 16)) % 16 };
   for (let i = 0; i < 4; i++) { const b = G.slid[i]; if (Math.abs(x - b.x) < 21 && y > b.y0 - 20 && y < b.y1 + 42) return { k: 'schuif', i }; }
+  if (G.tall) for (const k of DIR_ORDER) if (mini(k)) { const q = slotOf(k); if (Math.pow((x - q[0]) / (q[2] * 1.12), 2) + Math.pow((y - q[1]) / (q[3] * 1.12), 2) < 1) return { k: 'cell', g: k }; }      // ook als de bellen nog onderweg zijn
   let best = null, bd = 1e9; for (const s of shapes) { if (mini(s.g)) continue; const q = Math.hypot(x - s.x, y - s.y); if (q < Math.max(21, shapeR(s) * 1.35) && q < bd) { bd = q; best = s; } } if (best) return { k: 'shape', s: best };
   for (const k of DIR_ORDER) { const c = G.cells[k]; if (Math.pow((x - c.x) / (c.rx * c.k * 1.06), 2) + Math.pow((y - c.y) / (c.ry * c.k * 1.06), 2) < 1) return { k: 'cell', g: k }; }
   return { k: 'leeg' };
