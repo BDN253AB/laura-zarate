@@ -1,8 +1,8 @@
-# METAMORFOSIS jam
+# Live jam
 
 ![Drie bellen met klanken](bellen.jpg)
 
-[Openen en spelen](https://bdn253ab.github.io/metamorfosis-jam/)
+[Openen en spelen](https://bdn253ab.github.io/laura-zarate/)
 
 Een versie van de PhygitalBeatSliert live-machine, gemaakt als cadeau voor een dj. Drie bellen in plaats van vier: afro house, Arabisch en reggaeton. Haar naam is de knop.
 

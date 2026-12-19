@@ -1,4 +1,4 @@
-/* Laura Zarate: haar drie werelden, zoals ze haar set METAMORFOSIS zelf beschrijft: de kracht van afro house, de mystiek van Arabische muziek
+/* Laura Zarate: haar drie werelden, zoals ze haar set zelf beschrijft: de kracht van afro house, de mystiek van Arabische muziek
    en de energie van reggaeton. Dit bestand vertaalt de klanken, ritmes en kleuren van de bouwer; alles is nieuw en uitgerekend, niets is uit haar sets gehaald. */
 'use strict';
 (() => {
