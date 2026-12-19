@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Laura Zarate</title>
+<meta name="claude:search" content="Een live muziekmachine met drie bellen: afro house, Arabisch en reggaeton. Je zet klanken aan, buigt ze om en tikt op de naam Laura Zarate, waarvan de lettergrepen stotteren en terugspoelen op de maat. Neon vormen op een donkere, gloeiende achtergrond. Beatmaker, groovebox, drummachine.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icoon.png"><link rel="apple-touch-icon" href="icoon.png">
+<meta property="og:title" content="Laura Zarate">
+<meta property="og:url" content="https://bdn253ab.github.io/metamorfosis-jam/">
+<meta property="og:image" content="https://bdn253ab.github.io/metamorfosis-jam/thumb.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="live.css?v=1">
+</head>
+<body>
+<canvas id="cv" aria-label="Live-machine met drie genres en de naam Laura Zarate als knop"></canvas>
+<div id="safe" aria-hidden="true"></div>
+<div id="klaar" hidden>
+  <audio id="band"></audio>
+  <button id="luister" aria-label="Luister terug"><svg viewBox="0 0 24 24"><path id="luisterP" d="M7 4l13 8-13 8z"/></svg></button>
+  <button id="bewaar" aria-label="Bewaar als mp3">mp3</button>
+  <button id="opnieuw" aria-label="Nieuwe track beginnen"><svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 0 6.6 4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M11 1l6 4-6 4z"/></svg></button>
+</div>
+<div id="hulp" hidden><div class="in">
+<h4>De naam</h4><ul>
+<li>LAURA en ZARATE zijn twee losse knoppen.</li>
+<li>Tik op LAU of ZA: het hele woord. Tik op een andere: alleen die lettergreep.</li>
+<li>Vasthouden: de lettergreep stottert op de maat. Naar rechts: steeds sneller gehakt. Naar links: achterstevoren, helemaal links de rewind. Omhoog en omlaag: hoger en lager. Loslaten: hij schiet terug.</li>
+<li>Na een tik staat dat woord op de grote ring. In het midden tikken geeft een ritme dat blijft lopen, nog eens tikken het volgende, na het laatste is het stil. De twee woorden kunnen tegelijk lopen. De 16 puntjes krijgen de lettergreep die je het laatst aantikte.</li>
+<li>De vier schuiven werken ook op de naam; stekeliger is meer stotters in één tel.</li></ul>
+<h4>De machine</h4><ul>
+<li>Drie bellen: afro house, Arabisch en reggaeton. Ze lopen altijd mee; alleen oplichtende vormen klinken.</li>
+<li>Tik op een bel: dat genre neemt het over bij de volgende maat, klein, met een paar klanken. De rest zet je zelf aan. Tik op een vorm: aan of uit, dus je mengt de genres door elkaar.</li>
+<li>Op de telefoon zie je één genre groot en de andere twee als kleine bellen. Houd een kleine bel vast om hem alleen te bekijken en er losse vormen uit te pakken.</li></ul>
+<h4>Een vorm</h4><ul>
+<li>Omhoog slepen of scrollen: harder. Opzij slepen: scherper.</li>
+<li>Ver slepen scheurt hem los. Op een andere vorm: die krijgt zijn ritme. In het niets: uit.</li></ul>
+<h4>De grote ring en de schuiven</h4><ul>
+<li>De 16 puntjes zijn het ritme. Aan het knopje draaien: toon. In het midden tikken: live meespelen.</li>
+<li>Bij een melodie (het maantje) teken je het deuntje in de ring; naar buiten is hoger.</li>
+<li>De vier schuiven: volume, karakter, filter en ruimte.</li></ul>
+<h4>De knoppen</h4><ul>
+<li>Kegel: vasthouden bouwt op, loslaten is de klap. Rups: hakt de beat in stukjes. Gat: drums weg. Mond: de naam wordt gezongen zoals het bij dit genre hoort.</li>
+<li>De grote gelaagde knop: diepe bas met een dreunend loopje. Nog een tik = uit.</li>
+<li>Driehoekje: begin. Finishvlag: einde, daarna luisteren en de mp3 bewaren. Krulpijltje: schone machine.</li>
+<li>Toetsen: spatie start en finish, 1 t/m 3 genres, Q W E R de knoppen, T de dreun, L K voor LAU-RA en A S D voor ZA-RA-TE (met de pijltjes erbij om te draaien).</li></ul>
+</div></div>
+<script src="bouwer.js?v=1"></script>
+<script src="genres.js?v=8"></script>
+<script src="naam.js?v=8"></script>
+<script src="lens.js?v=1"></script>
+<script src="stem.js?v=8"></script>
+<script src="live.js?v=9"></script>
+</body>
+</html>
