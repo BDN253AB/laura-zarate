@@ -332,8 +332,10 @@ function losTik() {                   // buiten de jam tikt er een eigen klokje 
 }
 function opTel() { const t = now() + .012; if (!run || run.over || !run.times.length) return t; const sd = 15 / T.bpm, l = run.times[run.times.length - 1]; return Math.max(t, l[0] + Math.round((t - l[0]) / sd) * sd); }
 // tik op de eerste mond en je hoort het hele woord, op een andere alleen die lettergreep
-function naamPak(ch) { do1('naam'); wake(); if (!run) openUp(); const s = vanWie(ch); sel = s; s.laatst = ch; zegNaam({ l: 'L', a: 'Z' }[ch] || ch, opTel(), { len: 'la'.includes(ch) ? 0 : 15 / T.bpm * 4 }); }
-function naamLos(d) { if (d.st !== undefined && !(run && run.over)) zegNaam('<', opTel(), { st: d.ny || 0, len: 15 / T.bpm * 2, wie: vanWie(d.ch) }); }      // loslaten = de plaat schiet terug
+// loopt het woord al, dan is een korte tik juist stop (vasthouden blijft stotteren)
+function naamPak(ch) { do1('naam'); wake(); if (!run) openUp(); const s = vanWie(ch); sel = s; s.laatst = ch; if (s.on) { naamZwijg(s); return true; } zegNaam({ l: 'L', a: 'Z' }[ch] || ch, opTel(), { len: 'la'.includes(ch) ? 0 : 15 / T.bpm * 4 }); }
+function naamZwijg(s) { naamStil(now(), s); for (let i = letters.length - 1; i >= 0; i--) if ((letters[i][1] < 5) === (s === lau)) letters.splice(i, 1); }
+function naamLos(d) { if (d.liep && d.st === undefined && !d.moved) { const s = vanWie(d.ch); setOn(s, false); s.keus = -1; naamZwijg(s); return; } if (d.st !== undefined && !(run && run.over)) zegNaam('<', opTel(), { st: d.ny || 0, len: 15 / T.bpm * 2, wie: vanWie(d.ch) }); }      // loslaten = de plaat schiet terug
 const flashes = []; const flash = (t, v) => flashes.push([t, v]);
 function tick() {
   losTik();
@@ -969,7 +971,7 @@ cv.addEventListener('pointerdown', e => {
   if (state === 'klaar' || state === 'sluit') return; try { cv.setPointerCapture(e.pointerId); } catch (x) {}
   const [x, y] = unview(e.clientX, e.clientY), h = hit(x, y), d = { ...h, x, y, sx: x, sy: y, moved: false }; ptr.set(e.pointerId, d);
   if (h.k === 'pad') press(h.p);
-  else if (h.k === 'naam') { d.nx = d.ny = 0; naamPak(h.ch); }
+  else if (h.k === 'naam') { d.nx = d.ny = 0; d.liep = naamPak(h.ch); }
   else if (h.k === 'dreun') { do1('dreun'); dreunTap(); }
   else if (h.k === 'speel') playNow();
   else if (h.k === 'wissel') nextTune(sel);
@@ -1045,7 +1047,7 @@ addEventListener('keydown', e => {
   if (k === ' ') { e.preventDefault(); state === 'stil' ? begin() : finish(); }
   else if (k === 't') { do1('dreun'); dreunTap(); }
   else if (PADKEY[k]) press(PADKEY[k]);
-  else if (NAAMKEY[k]) { naamPak(NAAMKEY[k]); ptr.set('t' + k, { k: 'naam', ch: NAAMKEY[k], nx: 0, ny: 0 }); }
+  else if (NAAMKEY[k]) { const liep = naamPak(NAAMKEY[k]); ptr.set('t' + k, { k: 'naam', ch: NAAMKEY[k], nx: 0, ny: 0, liep }); }
   else if (k.startsWith('arrow')) { const q = grepen()[0], i = [-12, -7, -5, 0, 5, 7, 12]; if (q) { e.preventDefault(); if (k === 'arrowleft') q.nx = clamp(q.nx - .35, -1, 1); if (k === 'arrowright') q.nx = clamp(q.nx + .35, -1, 1); if (k === 'arrowup') q.ny = i[Math.min(6, i.indexOf(q.ny) + 1)]; if (k === 'arrowdown') q.ny = i[Math.max(0, i.indexOf(q.ny) - 1)]; } }
   else if ('123'.includes(k)) { const x = DIR_ORDER[+k - 1]; run ? pending = x : takeover(x); sel = byId(x, sel.type); }
 });
